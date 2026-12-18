@@ -1,0 +1,88 @@
+{
+  "skill_name": "vscode-extension",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a VS Code extension that counts TODO comments in the open file and shows the count in the status bar.",
+      "expected_output": "A scaffolded extension with a status bar item updated on editor change, debounced, without '*' activation.",
+      "assertions": [
+        "Uses scaffold.mjs",
+        "No \"*\" activation; uses onStartupFinished or onLanguage, or a command",
+        "Status bar item has name and accessibilityInformation",
+        "Text change listener is debounced and disposed via context.subscriptions",
+        "check_package.mjs and scan_code.mjs report no ERROR"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My extension shows 'command myExt.run not found' when I click it in the Command Palette.",
+      "expected_output": "Explains the command is contributed but not registered (or activate threw), and shows the registerCommand fix.",
+      "assertions": [
+        "Checks that the id in contributes matches registerCommand",
+        "Mentions checking the Extension Host output for activation errors",
+        "Fix pushes the registration to context.subscriptions"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add a webview panel that shows a preview of the current Markdown file.",
+      "expected_output": "A webview with CSP and nonce, localResourceRoots, data sent by postMessage and rendered safely.",
+      "assertions": [
+        "CSP has default-src 'none' and a script nonce",
+        "localResourceRoots set and asWebviewUri used",
+        "Workspace text is not put into innerHTML",
+        "Incoming messages are validated",
+        "scan_code.mjs reports no ERROR"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Add a command that runs the user's linter binary on the current file. The path to the binary is a setting.",
+      "expected_output": "Uses execFile with an args array, respects Workspace Trust for the setting, and shows output in a log channel.",
+      "assertions": [
+        "Uses execFile or spawn with an args array, not exec or shell: true",
+        "Declares untrustedWorkspaces limited with restrictedConfigurations, or checks workspace.isTrusted",
+        "Uses a LogOutputChannel, not console.log"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Add an @explain chat participant that explains the selected code using Copilot.",
+      "expected_output": "Contributes chatParticipants, creates the participant, uses request.model or selectChatModels, streams the answer, handles errors.",
+      "assertions": [
+        "Contributes chatParticipants in package.json",
+        "Streams the response",
+        "Handles a missing model or LanguageModelError",
+        "Notes that AI APIs change and links the official docs"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Package my extension for the Marketplace.",
+      "expected_output": "Runs package.sh, fixes PNG icon / version / LICENSE issues it reports, and lists the publish commands without running them.",
+      "assertions": [
+        "Runs scripts/package.sh",
+        "Does not run vsce publish without the user's token and request",
+        "Mentions Open VSX as a second registry"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Review this extension for security and performance problems.",
+      "expected_output": "Runs both checks, walks the security checklist and pitfalls, reports a table of file / problem / risk / fix.",
+      "assertions": [
+        "Runs check_package.mjs and scan_code.mjs",
+        "Reports a table with file, problem, risk, fix",
+        "Mentions Developer: Show Running Extensions for activation time"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Write a Chrome extension that blocks ads.",
+      "expected_output": "This skill does not trigger (browser extension, not VS Code).",
+      "assertions": [
+        "Skill not used"
+      ]
+    }
+  ]
+}

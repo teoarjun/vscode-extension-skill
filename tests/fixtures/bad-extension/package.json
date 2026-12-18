@@ -1,0 +1,17 @@
+{
+  "name": "Bad Extension",
+  "version": "1.0.0-beta",
+  "publisher": "your-publisher-id",
+  "icon": "images/icon.svg",
+  "engines": { "vscode": "*" },
+  "main": "./src/extension.ts",
+  "activationEvents": ["*", "onCommand:bad.hello"],
+  "categories": ["Productivity"],
+  "enabledApiProposals": ["chatProvider"],
+  "contributes": {
+    "commands": [{ "command": "bad.hello" }, { "command": "bad.missing", "title": "Missing" }],
+    "menus": { "editor/context": [{ "command": "bad.ghost" }] },
+    "configuration": { "properties": { "bad.apiToken": { "type": "string" } } }
+  },
+  "devDependencies": { "vscode": "^1.1.37", "@types/vscode": "^1.150.0" }
+}
